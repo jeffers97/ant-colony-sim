@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ant Colony Sim</title>
+    <meta name="description" content="Watch hundreds of simple ants find food and build scent trails. Drop food, draw walls and see them find a way around." />
+    <meta name="theme-color" content="#10140f" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310140f'/%3E%3Cpath d='M5 26Q14 20 16 16T27 6' stroke='%233fe07a' stroke-width='4' fill='none'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffb454'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Ant Colony Sim</h1>
+      <p><output id="collected">0</output> food collected</p>
+    </header>
+    <main><canvas id="sim" aria-label="Ants moving between a nest and food. Drag to use the selected tool."></canvas></main>
+    <form id="controls">
+      <fieldset id="tools">
+        <legend>Drag to add</legend>
+        <label><input type="radio" name="tool" value="food" checked /><span>Food</span></label>
+        <label><input type="radio" name="tool" value="wall" /><span>Wall</span></label>
+        <label><input type="radio" name="tool" value="erase" /><span>Erase</span></label>
+      </fieldset>
+      <label class="range">Ants <output id="v-ants">500</output><input id="ants" type="range" min="50" max="2000" step="50" value="500" /></label>
+      <label class="range">Speed <output id="v-speed">2×</output><input id="speed" type="range" min="1" max="6" value="2" /></label>
+      <label class="range">Scent fades <output id="v-evap">0.8%</output><input id="evap" type="range" min="1" max="50" value="8" /></label>
+      <div class="buttons">
+        <button type="button" id="maze">Add obstacles</button>
+        <button type="button" id="pause">Pause</button>
+        <button type="button" id="reset">Start over</button>
+      </div>
+    </form>
+    <footer>Green trails are scent left by ants carrying food. Built by <a href="https://github.com/jeffers97">Abdullah Jeffers</a>. <a href="https://github.com/jeffers97/ant-colony-sim">How it works</a></footer>
+    <script src="sim.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
